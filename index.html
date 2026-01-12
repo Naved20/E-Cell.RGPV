@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Link Tree</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Comic Sans MS', 'Segoe UI', cursive, sans-serif;
+            background: linear-gradient(135deg, #f5e6d3 0%, #e8dcc8 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        /* Decorative paw prints */
+        .paw {
+            position: fixed;
+            opacity: 0.15;
+            font-size: 40px;
+            pointer-events: none;
+        }
+
+        .paw1 { top: 10%; left: 5%; }
+        .paw2 { top: 20%; right: 8%; }
+        .paw3 { bottom: 15%; left: 10%; }
+        .paw4 { bottom: 25%; right: 5%; }
+
+        .container {
+            width: 100%;
+            max-width: 600px;
+            background: white;
+            border: 8px solid #6b8e23;
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
+            position: relative;
+        }
+
+        /* Cat decoration */
+        .cat-top {
+            position: absolute;
+            top: -30px;
+            right: 30px;
+            font-size: 80px;
+            filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.1));
+        }
+
+        .cat-bottom {
+            position: absolute;
+            bottom: 20px;
+            left: -40px;
+            font-size: 100px;
+            filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.1));
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+            border-bottom: 3px dashed #6b8e23;
+            padding-bottom: 20px;
+        }
+
+        .title {
+            color: #6b8e23;
+            font-size: 42px;
+            font-weight: 900;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 8px;
+            text-shadow: 2px 2px 0px rgba(107, 142, 35, 0.1);
+        }
+
+        .subtitle {
+            color: #8b9d6f;
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        .links-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .link {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            background: linear-gradient(135deg, #d4e8c1 0%, #c8ddb5 100%);
+            color: #6b8e23;
+            text-decoration: none;
+            border-radius: 15px;
+            font-weight: 700;
+            font-size: 14px;
+            text-align: center;
+            transition: all 0.3s ease;
+            border: 2px solid #6b8e23;
+            min-height: 80px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .link::before {
+            content: '';
+            position: absolute;
+            width: 8px;
+            height: 8px;
+            background: #6b8e23;
+            border-radius: 50%;
+            top: 10px;
+            left: 10px;
+        }
+
+        .link:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 20px rgba(107, 142, 35, 0.2);
+            background: linear-gradient(135deg, #c8ddb5 0%, #b8cda5 100%);
+        }
+
+        .link:active {
+            transform: translateY(-2px);
+        }
+
+        .full-width {
+            grid-column: 1 / -1;
+        }
+
+        .footer {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .footer-link {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 18px;
+            background: linear-gradient(135deg, #d4e8c1 0%, #c8ddb5 100%);
+            color: #6b8e23;
+            text-decoration: none;
+            border-radius: 15px;
+            font-weight: 700;
+            font-size: 16px;
+            border: 2px solid #6b8e23;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .footer-link::before {
+            content: '';
+            position: absolute;
+            width: 8px;
+            height: 8px;
+            background: #6b8e23;
+            border-radius: 50%;
+            top: 10px;
+            left: 10px;
+        }
+
+        .footer-link:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 15px rgba(107, 142, 35, 0.2);
+        }
+
+        .arrow {
+            font-size: 20px;
+            margin-left: 8px;
+        }
+
+        @media (max-width: 600px) {
+            .container {
+                padding: 30px 20px;
+            }
+
+            .title {
+                font-size: 32px;
+            }
+
+            .links-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .cat-top {
+                font-size: 60px;
+                right: 10px;
+            }
+
+            .cat-bottom {
+                font-size: 70px;
+                left: -30px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="paw paw1">🐾</div>
+    <div class="paw paw2">🐾</div>
+    <div class="paw paw3">🐾</div>
+    <div class="paw paw4">🐾</div>
+
+    <div class="container">
+        <div class="cat-top">😸</div>
+        <div class="cat-bottom">😼</div>
+
+        <div class="header">
+            <h1 class="title">My Links</h1>
+            <p class="subtitle">by Your Name</p>
+        </div>
+
+        <div class="links-grid">
+            <a href="#" class="link">🎥 YouTube</a>
+            <a href="#" class="link">📱 Instagram</a>
+            <a href="#" class="link">🐦 Twitter</a>
+            <a href="#" class="link">💼 Portfolio</a>
+            <a href="#" class="link">📧 Contact</a>
+            <a href="#" class="link">🎁 Support</a>
+        </div>
+
+        <div class="footer">
+            <a href="#" class="footer-link">Visit Site <span class="arrow">↗</span></a>
+            <a href="#" class="footer-link">Explore <span class="arrow">↻</span></a>
+        </div>
+    </div>
+</body>
+</html>
